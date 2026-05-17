@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apresentação Interativa - Relevo e Hidrografia</title>
+
+  <!-- Estilo adaptado à paleta marítima -->
+  <style>
+    /* --- Paleta Marítima: Verde Escuro e Amarelo --- */
+    body {
+      background-color: #004d40; /* Verde Escuro */
+      color: #ffeb3b; /* Amarelo */
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 850px;
+      width: 100%;
+      background-color: #00695c;
+      padding: 25px;
+      border: 3px solid #ffeb3b;
+      border-radius: 15px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    }
+
+    h1 {
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .slide-container {
+      width: 100%;
+      height: auto;
+      min-height: 400px;
+      background-color: #002d25;
+      border: 2px solid #ffeb3b;
+      border-radius: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .slide img,
+    .slide video {
+      max-width: 100%;
+      max-height: 600px;
+      border-radius: 8px;
+    }
+
+    .slide.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    button {
+      background-color: #ffeb3b;
+      color: #004d40;
+      border: none;
+      padding: 12px 24px;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #fdd835;
+      transform: scale(1.05);
+    }
+
+    .contador {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 16px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Apresentação Interativa<br>Relevo e Hidrografia</h1>
+
+    <div class="slide-container" id="slide-container">
+      <!-- Slides gerados dinamicamente -->
+    </div>
+
+    <div class="controls">
+      <button onclick="mudarSlide(-1)">◀ Anterior</button>
+      <button onclick="mudarSlide(1)">Próximo ▶</button>
+    </div>
+
+    <div class="contador" id="contador"></div>
+  </div>
+
+  <script>
+    // Ordem exata conforme os arquivos da tua pasta
+    const arquivos = [
+      "01.jpg", "02.jpg", "03.jpg", "04.jpg",
+      "05.mp4", "06.jpg", "07.mp4", "08.jpg",
+      "09.jpg", "010.mp4", "011.jpg", "012.jpg", "013.jpg"
+    ];
+
+    const container = document.getElementById("slide-container");
+
+    arquivos.forEach(nome => {
+      const div = document.createElement("div");
+      div.classList.add("slide");
+
+      if (nome.endsWith(".mp4")) {
+        const video = document.createElement("video");
+        video.controls = true;
+        video.innerHTML = `<source src="${nome}" type="video/mp4">
+        Seu navegador não suporta vídeos.`;
+        div.appendChild(video);
+      } else if (nome.endsWith(".jpg")) {
+        const img = document.createElement("img");
+        img.src = nome;
+        img.alt = nome;
+        div.appendChild(img);
+      }
+
+      container.appendChild(div);
+    });
+
+    let indice = 0;
+    mostrar(indice);
+
+    function mostrar(n) {
+      const slides = document.getElementsByClassName("slide");
+      if (n >= slides.length) indice = 0;
+      if (n < 0) indice = slides.length - 1;
+
+      for (let i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";
+        const video = slides[i].querySelector("video");
+        if (video) video.pause();
+      }
+
+      slides[indice].style.display = "flex";
+      document.getElementById("contador").textContent = 
+        `Slide ${indice + 1} de ${slides.length}`;
+    }
+
+    function mudarSlide(delta) {
+      mostrar(indice += delta);
+    }
+  </script>
+
+</body>
+</html>
