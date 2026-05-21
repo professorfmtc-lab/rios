@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Apresentação Interativa - Relevo e Hidrografia</title>
 
-  <!-- Estilo adaptado à paleta marítima -->
   <style>
     /* --- Paleta Marítima: Verde Escuro e Amarelo --- */
     body {
@@ -112,8 +111,7 @@
     <h1>Apresentação Interativa<br>Relevo e Hidrografia</h1>
 
     <div class="slide-container" id="slide-container">
-      <!-- Slides gerados dinamicamente -->
-    </div>
+      </div>
 
     <div class="controls">
       <button onclick="mudarSlide(-1)">◀ Anterior</button>
@@ -124,11 +122,11 @@
   </div>
 
   <script>
-    // Ordem exata conforme os arquivos da tua pasta
+    // A matriz agora reflete EXATAMENTE o nome e a extensão dos ficheiros alojados no GitHub
     const arquivos = [
-      "01.jpg", "02.jpg", "03.jpg", "04.jpg",
-      "05.mp4", "06.jpg", "07.mp4", "08.jpg",
-      "09.jpg", "010.mp4", "011.jpg", "012.jpg", "013.jpg"
+      "01.JPG", "02.JPG", "03.JPG", "04.JPG",
+      "05.mp4", "06.JPG", "07.mp4", "08.JPG",
+      "09.JPG", "010.mp4", "011.JPG", "012.JPG", "013.JPG"
     ];
 
     const container = document.getElementById("slide-container");
@@ -137,13 +135,15 @@
       const div = document.createElement("div");
       div.classList.add("slide");
 
-      if (nome.endsWith(".mp4")) {
+      // Adicionado toLowerCase() para evitar que falhe caso mudes as extensões no futuro
+      const extensao = nome.toLowerCase();
+
+      if (extensao.endsWith(".mp4")) {
         const video = document.createElement("video");
         video.controls = true;
-        video.innerHTML = `<source src="${nome}" type="video/mp4">
-        Seu navegador não suporta vídeos.`;
+        video.innerHTML = `<source src="${nome}" type="video/mp4">O teu navegador não suporta vídeos.`;
         div.appendChild(video);
-      } else if (nome.endsWith(".jpg")) {
+      } else if (extensao.endsWith(".jpg")) {
         const img = document.createElement("img");
         img.src = nome;
         img.alt = nome;
